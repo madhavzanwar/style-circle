@@ -1,6 +1,6 @@
 # Photo credits
 
-The sample event uses six free stock photos from Pexels.
+The sample event uses six free stock photos from Pexels. **They are placeholders. Replace them before submitting:** the hackathon needs consent from every person shown, and a stock licence does not prove that. See [demo-photos.md](demo-photos.md).
 
 | Sample name (made up) | Photo |
 |---|---|

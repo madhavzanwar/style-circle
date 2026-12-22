@@ -1,8 +1,8 @@
 # Screenshots to take
 
-Take them after the real API works, with real results of adults who said yes. Use a 1440 × 900 window.
+Take them after the real API works, with real results of our own team only. No stock photos. Use a 1440 × 900 window.
 
-1. Runway with 5 or 6 friends (use this as the cover)
+1. Runway with 4 to 6 looks (use this as the cover)
 2. A look opened, with one dot selected
 3. Group view with the colour note
 4. Group results

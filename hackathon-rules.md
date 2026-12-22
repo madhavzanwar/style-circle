@@ -6,7 +6,7 @@
 - Full rules: https://hackthefashion-global-26.devpost.com/rules
 - Clothsy API docs: https://clothsyai.fabricvton.com/docs/api
 
-> **How sure are we?** **Main page:** checked on 22 December 2026, from the page text you pasted. **Full rules page:** not checked yet; facts marked (brief) come from our own project brief. **Clothsy API:** read from the real docs on 22 December 2026.
+> **How sure are we?** Main page and official rules: checked on 22 December 2026 from the text you pasted. Clothsy API: read from the real docs on the same day.
 
 ---
 
@@ -24,13 +24,13 @@ Friends getting ready for a wedding, college fest or farewell cannot see how the
 
 | What | When | India time |
 |---|---|---|
-| Building opened (brief) | 8 December 2026 | |
-| **Ask for the API key** | **Today.** It can take 96 hours | **by 23 December** |
+| Registration ("Join Hackathon" on Devpost) | 1 to 31 December 2026 | |
+| Submissions open | 8 December 2026, 9:00 AM UTC | 2:30 PM |
 | **Our own deadline** | **30 December 2026** | **30 December** |
-| Closes, main page | 31 December, 10:00 PM UTC | 1 January, 3:30 AM |
-| Closes, full rules (brief) | 31 December, 11:45 PM UTC | 1 January, 5:15 AM |
-| Judging (brief) | 1 to 8 January 2027 | |
-| Winners (brief) | around 31 January 2027 | |
+| Closes, official rules | 31 December, 11:45 PM UTC | 1 January, 5:15 AM |
+| Closes, time first seen on the main page | 31 December, 10:00 PM UTC | 1 January, 3:30 AM |
+| Judging | 1 to 8 January 2027 | |
+| Winners | around 31 January 2027 | |
 
 The two closing times differ. We treat the **earlier** one as real and finish on 30 December.
 
@@ -38,10 +38,9 @@ The two closing times differ. We treat the **earlier** one as real and finish on
 
 ## 3. Who can enter
 
-- **Students only**, so every teammate must be a student.
-- Above the legal age of majority in their country.
-- Alone or as a team, from any country except the standard exceptions.
-- Companies and professional organisations cannot enter.
+- Every teammate is above the legal age of majority where they live (18 in India).
+- Alone, as a team, or as an organisation. The official rules do not say "students only".
+- Not from a country where the law forbids taking part, and no link to the sponsor or the judges.
 - One team Representative submits for the team.
 
 ---
@@ -66,9 +65,10 @@ The main page also asks for:
 ## 5. Rules to follow
 
 - [ ] The project is new, or clearly updated after 8 December.
-- [ ] We have the right to use everything in it.
+- [ ] We have the right to use everything in it, and follow each licence.
+- [ ] It is free to use and test until judging ends.
 - [ ] No other company's brand names, logos or photos. **The two design reference pictures show other brands, so they stay out of the repo, video and screenshots.**
-- [ ] Every person whose photo is used has agreed.
+- [ ] **Every person whose picture the project processes or shows has agreed.** Free stock photos do not prove this, so the six sample people must be replaced before we submit. See [docs/demo-photos.md](docs/demo-photos.md).
 - [ ] No pictures of minors.
 - [ ] Nothing deceptive, explicit or hateful.
 - [ ] All material is in English.
@@ -83,11 +83,11 @@ Clothsy's own conditions:
 
 ---
 
-## 6. Judging (from our brief)
+## 6. Judging
 
 **Stage 1, pass or fail:** fits the theme and uses the Clothsy API.
 
-**Stage 2, equal weight:**
+**Stage 2, equal weight.** If scores tie, Technology decides. Judges may look only at our text, pictures and video, so those must explain everything.
 
 | Judged on | What they want | How StyleCircle answers |
 |---|---|---|
@@ -102,7 +102,7 @@ The main page also mentions try-on **speed** and **accuracy**. So we show a clea
 
 ## 7. Prizes
 
-| Place | Main page (checked) | Full rules (brief) |
+| Place | Main page | Official rules |
 |---|---|---|
 | 1st | $2,500 | $5,000 |
 | 2nd | $2,000 | $3,000 |
@@ -145,6 +145,5 @@ The main page also promises swag for each winner. Its amounts add up to $5,000 a
 
 ## 9. Questions to settle
 
-1. Which closing time is right?
-2. Which prize list is right?
-3. Clothsy's general privacy page says photos may be kept 90 days and used for AI training when the consent wording says so. The API docs say 35 days. Does the 90-day rule apply to API try-ons?
+1. Which prize list is right?
+2. Clothsy's general privacy page says photos may be kept 90 days and used for AI training when the consent wording says so. The API docs say 35 days. Does the 90-day rule apply to API try-ons?
