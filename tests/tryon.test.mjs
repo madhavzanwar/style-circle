@@ -2,13 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { liveTryon, mockTryon } from "../lib/tryon.js";
 
-test("mock mode waits 3 seconds and returns a sample picture", async () => {
-  const id = await mockTryon.start({ title: "Green kurta", sample: 7 });
+test("mock mode waits 3 seconds and returns the same photo", async () => {
+  const id = await mockTryon.start({ title: "Green kurta" });
   assert.equal((await mockTryon.check(id)).status, "pending");
   const later = id.replace(/\d{10,}/, String(Date.now() - 3001));
-  const r = await mockTryon.check(later);
-  assert.equal(r.status, "success"); assert.equal(r.type, "image/webp"); assert.ok(r.bytes.length > 5000);
-  await assert.rejects(mockTryon.start({ title: "test-photo", sample: 0 }), { code: "PERSON_PHOTO_REJECTED" });
+  const me = { bytes: Buffer.from([1, 2]), type: "image/jpeg" };
+  assert.deepEqual(await mockTryon.check(later, async () => me), { status: "success", ...me });
+  await assert.rejects(mockTryon.start({ title: "test-photo" }), { code: "PERSON_PHOTO_REJECTED" });
 });
 
 test("live mode sends what the Clothsy docs ask for", async () => {

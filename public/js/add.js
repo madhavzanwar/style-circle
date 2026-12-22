@@ -1,4 +1,4 @@
-import { $, $$, api, errorBlock, esc, eventCode, header, headerCount, icon, keys, loadEvent, stateBlock } from "./common.js";
+import { $, $$, api, errorBlock, esc, eventCode, header, headerCount, icon, keys, loadEvent, makeCutout, stateBlock } from "./common.js";
 import { errSlot, fieldError, shrink, validate, whyOnly } from "./forms.js";
 const root = $("#root"), code = eventCode(); let data; header("", () => data);
 const photos = {}, extras = []; let draft = null;
@@ -18,7 +18,7 @@ function showForm() {
     <div class="field"><label for="ot">What is the outfit?</label><input class="input" id="ot" name="outfitTitle" maxlength="120" placeholder="Green silk kurta" aria-describedby="ot-h err-outfitTitle"><span class="hint" id="ot-h">Say the colour and the type. It helps the AI place it well.</span>${errSlot("outfitTitle")}</div>
     <div class="field"><span class="flabel">Shoes, jewellery or a bag (optional)</span><span class="hint">Friends see these in your list. They are not in the AI picture.</span><div class="stack" style="margin:0;gap:14px" data-extras></div>${errSlot("extras")}<button type="button" class="btn quiet small" data-more style="justify-self:start">Add a piece</button></div>
     <div class="field"><label class="check"><input type="checkbox" name="consent" aria-describedby="err-consent"><span>I am 18 or older, this is my own photo, and I have the right to use both pictures. I agree that StyleCircle sends them to Clothsy AI to make my try-on picture. StyleCircle keeps my photo and the result in private storage and shows the result to people with this event link. I can delete them from StyleCircle at any time. Clothsy's copy of the pictures I upload is deleted automatically within 35 days. <a href="/privacy" target="_blank" style="text-decoration:underline">How we use your photo</a></span></label>${errSlot("consent")}</div>
-    ${data.mode === "mock" ? '<p class="note">Test mode is on: you will get a sample photo of someone else, and nothing is sent to Clothsy.</p>' : ""}
+    ${data.mode === "mock" ? '<p class="note">Test mode is on: you will see your own photo without the new outfit, and nothing is sent to Clothsy.</p>' : ""}
     ${errSlot("form")}<button class="btn wide" data-go>Make my look</button></div></form>`;
   const form = $("form");
   for (const d of $$("[data-drop]", form)) wire(d, form);
@@ -70,13 +70,13 @@ async function making(id, form) {
   const kept = [...root.childNodes]; if (form) addEventListener("popstate", back);
   const view = (html) => { if (html !== shown) { shown = html; root.innerHTML = html; } };
   scrollTo(0, 0);
-  let fails = 0;
+  let fails = 0, warm = false;
   while (live) {
     let l; try { l = await api("GET", `/looks/${id}`, undefined, token); fails = 0; }
     catch (e) { if (e.status && e.status < 500) { view(errorBlock(e)); return; } if (++fails > 8) { view(errorBlock(e)); return; } await new Promise((r) => setTimeout(r, 2500)); continue; }
     if (!live) return;
     if (l.status === "ready") {
-      view(frame(l, 3, "Your look is ready", "Taking you to the runway.")); await new Promise((r) => setTimeout(r, 900));
+      view(frame(l, 3, "Getting the runway ready", "Placing you next to your friends.")); await Promise.all([makeCutout(l, token), new Promise((r) => setTimeout(r, 900))]);
       if (l.id !== replaces && replaces) keys.dropLook(replaces); if (live) location.replace(`/e/${code}#look=${id}`); return;
     }
     if (l.status === "failed" || l.status === "draft") {
@@ -85,6 +85,7 @@ async function making(id, form) {
       if ($("[data-again]", root)) $("[data-again]", root).onclick = async (e) => { e.target.disabled = true; try { await api("POST", `/looks/${id}/start`, {}, token); live = false; removeEventListener("popstate", back); again(); } catch (err) { $("[role=alert]", root).textContent = err.message; } };
       return;
     }
+    if (!warm) { warm = true; import("./cutout.js").then((c) => c.warmUp(), () => {}); }
     const slow = Date.now() - started > 45_000;
     view(frame(l, 2, "Trying on your outfit", slow ? "Still working. You can leave this page; your look will appear on the runway." : "This usually takes less than half a minute."));
     await new Promise((r) => setTimeout(r, 2500));

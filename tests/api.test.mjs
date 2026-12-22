@@ -187,3 +187,18 @@ test("QR code is made for a real event", async (t) => {
   const { b, ev } = await setup(t);
   assert.match((await b("GET", `/events/${ev.code}/qr.svg`)).body.toString(), /^<svg/);
 });
+
+test("the outline: only the owner, only when ready, deleted with the look", async (t) => {
+  const { tryon, app, b, ev } = await setup(t), PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1]);
+  const look = await newLook(b, ev.code), put = (bytes, token) => b("PUT", `/looks/${look.id}/mask`, bytes, token);
+  assert.equal((await put(PNG, look.ownerToken)).status, 409);
+  await b("POST", `/looks/${look.id}/start`, {}, look.ownerToken); tryon.next = done; await skipWait(app, look.id); await b("GET", `/events/${ev.code}`);
+  assert.equal((await put(PNG)).status, 403); assert.equal((await put(PNG, ev.hostToken)).status, 403);
+  assert.equal((await put(Buffer.from("<svg>"), look.ownerToken)).status, 400);
+  assert.equal((await put(PNG, look.ownerToken)).status, 200);
+  const l = (await b("GET", `/events/${ev.code}`)).body.looks[0], get = async (u) => fetch(new URL(u, app.base));
+  assert.deepEqual(Buffer.from(await (await get(l.mask)).arrayBuffer()), PNG);
+  assert.deepEqual(Buffer.from(await (await get(l.image)).arrayBuffer()), done.bytes, "the AI picture is not changed");
+  await b("DELETE", `/looks/${look.id}`, undefined, look.ownerToken);
+  assert.notEqual((await get(l.mask)).status, 200);
+});

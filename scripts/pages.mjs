@@ -61,6 +61,7 @@ await Promise.all([
 <h2>What you give us</h2><p>Your name, one photo of you, a photo of your outfit, and photos of extra pieces if you add them. We also save when you gave consent.</p>
 <h2>Who sees what</h2><p>Your original photo is never shown to the group. People with the event link see your name, the finished look, the outfit and piece photos, and votes. Anyone who has the link can open it, so share it only with your group.</p>
 <h2>Who makes the look</h2><p>We send your photo and the outfit photo to Clothsy AI, a virtual try-on service. Clothsy says it deletes uploaded photos automatically within 35 days. We can&#39;t delete their copy sooner, because their service has no way to ask for it.</p>
+<h2>How the background is removed</h2><p>In your own browser. We save a small outline of the person next to the finished look, and delete it with the look.</p>
 <h2>Where it is kept</h2><p>In our private storage, until you or the event host delete it.</p>
 <h2>How to delete it</h2><p>Open your event in the same browser, go to My look, and choose Delete. Your photo, look, pieces and the votes for it are removed from StyleCircle straight away. If you changed phone or cleared your browser, ask the host to delete it for you.</p>
 <h2>Adults only</h2><p>You must be 18 or older, and the photo must be of you.</p>

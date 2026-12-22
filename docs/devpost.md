@@ -19,6 +19,7 @@ Friends plan outfits for a wedding, a fest or a farewell in a group chat. They s
 
 ## How we built it
 - Plain HTML, CSS and JavaScript. The runway is our own spring and perspective maths, with no 3D library.
+- The background is removed in the browser with a small open-source model (U-2-Net), so people stand together on one runway. The AI picture itself is never changed.
 - Node functions on Vercel, with Supabase for data and private photos.
 - The Clothsy SDK runs only on our server. We upload both images, start a try-on with a safe retry key, check it, and save the result once so no credit is spent twice. **[after key]**
 

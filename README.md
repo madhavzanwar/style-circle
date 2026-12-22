@@ -19,7 +19,7 @@ npm run dev
 
 Open http://localhost:3000. The sample event is at http://localhost:3000/e/demo.
 
-This is **test mode**: a try-on takes 3 seconds and gives back a sample photo of someone else. Nothing leaves your computer. Data is saved in `.data/`; delete that folder to start fresh.
+This is **test mode**: a try-on takes 3 seconds and gives back your own photo, without the new outfit. Everything else works like the real thing, and nothing leaves your computer. Data is saved in `.data/`; delete that folder to start fresh.
 
 ## Try each part
 
@@ -62,7 +62,11 @@ The key is only read on the server. Limits stop one event from using all credits
 3. In Vercel, add these environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CLOTHSY_API_KEY`, `TRYON_MODE`.
 4. Deploy, then open `/e/demo`. The sample event makes itself.
 
+See [docs/go-online.md](docs/go-online.md) for every click.
+
 ## How it works
+
+The background is removed in the browser of the person who added the look. Only a small outline is saved; the AI picture itself is never changed. If the outline is not clear, the look shows as a photo card.
 
 ```
 public/     pages, styles and browser code (plain HTML, CSS, JavaScript)
@@ -91,6 +95,6 @@ tests/      unit, API and browser tests
 
 ## Thanks
 
-[clothsy-ai](https://www.npmjs.com/package/clothsy-ai), [supabase-js](https://github.com/supabase/supabase-js), [qrcode](https://github.com/soldair/node-qrcode), [Inter](https://github.com/rsms/inter) (OFL). Sample photos: [Pexels](https://www.pexels.com), see [the credits](docs/photo-credits.md). Backgrounds removed with [rembg](https://github.com/danielgatis/rembg) models.
+[clothsy-ai](https://www.npmjs.com/package/clothsy-ai), [supabase-js](https://github.com/supabase/supabase-js), [qrcode](https://github.com/soldair/node-qrcode), [Inter](https://github.com/rsms/inter) (OFL). Sample photos: [Pexels](https://www.pexels.com), see [the credits](docs/photo-credits.md). Background removal: [U-2-Net](https://github.com/xuebinqin/U-2-Net) with [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), and [rembg](https://github.com/danielgatis/rembg) models for the sample photos.
 
 MIT licence. See [LICENSE](LICENSE).

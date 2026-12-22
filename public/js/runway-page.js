@@ -1,4 +1,4 @@
-import { $, copyLink, errorBlock, esc, eventCode, header, headerCount, icon, keys, loadEvent, toast } from "./common.js";
+import { $, copyLink, errorBlock, esc, eventCode, header, headerCount, icon, keys, loadEvent, makeCutout, toast } from "./common.js";
 import "./runway.js";
 const code = eventCode() || "demo", main = $("#main"); let data, section;
 header("runway", () => data);
@@ -29,7 +29,9 @@ async function poll() {
   }
   setTimeout(poll, data.making ? 4000 : 12_000);
 }
+/** If you closed the page before your outline was made, make it now. The next refresh shows it. */
+async function finishMine() { for (const k of keys.looks(code)) { const l = data.looks.find((x) => x.id === k.id); if (l) await makeCutout(l, k.token); } }
 try {
-  data = await loadEvent(code); keys.setLast(code); draw(wanted()); setTimeout(poll, data.making ? 4000 : 12_000);
+  data = await loadEvent(code); keys.setLast(code); draw(wanted()); finishMine(); setTimeout(poll, data.making ? 4000 : 12_000);
   addEventListener("hashchange", () => { const i = section?.looks.findIndex((l) => l.id === wanted()); if (i >= 0) section.go(i); });
 } catch (e) { main.innerHTML = errorBlock(e); }

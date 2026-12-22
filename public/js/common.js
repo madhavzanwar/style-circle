@@ -45,7 +45,24 @@ export async function api(method, path, body, token) {
   if (!res.ok) throw Object.assign(new Error(data.error || "Something went wrong. Please try again."), { code: data.code, status: res.status });
   return data;
 }
-export const loadEvent = (code) => api("GET", `/events/${code}`, undefined, keys.host(code));
+export async function loadEvent(code) {
+  const data = await api("GET", `/events/${code}`, undefined, keys.host(code));
+  await showCutouts(data.looks); return data;
+}
+/** Looks that have an outline are shown without their background. The code for it loads only when needed. */
+export async function showCutouts(looks) {
+  if (!looks.some((l) => l.mask)) return;
+  const { applyCutout } = await import("./cutout.js"); await Promise.all(looks.map(applyCutout));
+}
+/** Finds the outline of your own finished look and saves it. If it fails, the photo card stays. */
+export async function makeCutout(look, token) {
+  if (look.display !== "card" || look.mask || !token) return false;
+  try {
+    const { findPerson } = await import("./cutout.js"), mask = await findPerson(look.image);
+    if (!mask) return false;
+    await api("PUT", `/looks/${look.id}/mask`, mask, token); return true;
+  } catch (e) { console.warn("Outline not made, the photo card stays:", e.message); return false; }
+}
 
 // ---------- small helpers ----------
 let toastTimer;

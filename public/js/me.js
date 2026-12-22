@@ -1,4 +1,4 @@
-import { $, api, copyLink, errorBlock, esc, eventCode, header, headerCount, joinUrl, keys, loadEvent, stateBlock, toast } from "./common.js";
+import { $, api, copyLink, errorBlock, esc, eventCode, header, headerCount, joinUrl, keys, loadEvent, showCutouts, stateBlock, toast } from "./common.js";
 import { whyOnly } from "./forms.js";
 import { personCard } from "./people.js";
 const code = eventCode(), root = $("#root"); let data; header("", () => data);
@@ -13,6 +13,7 @@ async function draw() {
   data = await loadEvent(code); keys.setLast(code); headerCount(data);
   const mine = [];
   for (const k of keys.looks(code)) { try { mine.push({ ...(await api("GET", `/looks/${k.id}`, undefined, k.token)), token: k.token }); } catch (e) { if (e.status === 404) keys.dropLook(k.id); else throw e; } }
+  await showCutouts(mine);
   const host = data.event.isHost;
   if (!mine.length && !host) { root.innerHTML = stateBlock("You have no look here yet.", "If you added one from another phone or browser, open this page there, or ask the host to delete it.", code === "demo" ? '<a class="btn" href="/create">Create event</a>' : `<a class="btn" href="/e/${code}/add">Add my look</a>`, false); return; }
   const text = { pending: "Your look is being made.", failed: "This one didn't work.", draft: "This look was not finished." };

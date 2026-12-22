@@ -325,7 +325,7 @@ class RunwaySection extends HTMLElement {
   }
   /** New numbers from the server, without redrawing. Returns false if the looks changed. */
   refresh(data) {
-    if (data.looks.map((l) => l.id).join() !== this.looks.map((l) => l.id).join()) return false;
+    if (data.looks.map((l) => l.id + l.display).join() !== this.looks.map((l) => l.id + l.display).join()) return false;
     if (this.voting || this.looks.some((l) => l.pieces.some((p) => p.busy))) return true;
     this.data.myVote = data.myVote; this.data.making = data.making;
     data.looks.forEach((l, i) => { this.looks[i].votes = l.votes; l.pieces.forEach((p, j) => Object.assign(this.looks[i].pieces[j], { likes: p.likes, liked: p.liked })); });

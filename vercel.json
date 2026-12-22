@@ -4,7 +4,7 @@
   "buildCommand": "",
   "outputDirectory": "public",
   "cleanUrls": true,
-  "functions": { "api/index.js": { "maxDuration": 60, "includeFiles": "public/samples/*.webp" } },
+  "functions": { "api/index.js": { "maxDuration": 60 } },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index?__p=:path*" },
     { "source": "/e/:code", "destination": "/runway" },
@@ -15,6 +15,7 @@
     { "source": "/e/:code/me", "destination": "/me" }
   ],
   "headers": [
+    { "source": "/vendor/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "X-Frame-Options", "value": "DENY" },

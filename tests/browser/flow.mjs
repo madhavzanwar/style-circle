@@ -6,7 +6,7 @@ try { ({ chromium } = await import("playwright")); } catch { ({ chromium } = cre
 const BASE = process.env.BASE || "http://localhost:3000", OUT = process.env.SHOTS; if (OUT) mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch(); let bad = 0; const errors = [];
 const ok = (name, cond, extra = "") => { if (!cond) bad++; console.log(`${cond ? "ok  " : "FAIL"} ${name}${cond ? "" : " " + extra}`); };
-const open = async (o = {}) => { const c = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(9000); p.on("pageerror", (e) => errors.push(p.url() + " " + e.message)); p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(p.url() + " " + m.text()); }); return p; };
+const open = async (o = {}) => { const c = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errors.push(p.url() + " " + e.message)); p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(p.url() + " " + m.text()); }); return p; };
 const shot = (p, n, full) => OUT && p.screenshot({ path: `${OUT}/${n}.png`, fullPage: full });
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
@@ -54,7 +54,7 @@ await section("empty states", async () => {
 await section("add look", async () => {
   await host.goto(`${BASE}/e/${code}/add`); await host.click("[data-go]"); ok("add form lists every missing thing", (await host.locator(".err:visible").count()) === 5); await shot(host, "add-errors", true);
   await add(host, "Neha", "Green anarkali", "asha", { extra: "Gold juttis" }); await shot(host, "add-filled", true); await host.click("[data-go]"); await host.getByText("Trying on your outfit").waitFor(); await shot(host, "making");
-  await host.waitForSelector("runway-section"); await host.waitForTimeout(1500); ok("one look, no arrows", (await host.locator("[data-rw-next]").count()) === 0); ok("extra piece is marked", await host.getByText("Not in the AI picture").isVisible()); await shot(host, "one-look");
+  await host.waitForSelector("runway-section"); await host.waitForTimeout(1500); ok("the background is removed", await host.locator(".rw__hero").count() === 1 && await host.locator(".is-card").count() === 0); ok("one look, no arrows", (await host.locator("[data-rw-next]").count()) === 0); ok("extra piece is marked", await host.getByText("Not in the AI picture").isVisible()); await shot(host, "one-look");
   await host.goto(`${BASE}/e/${code}/group`); await host.getByText("Better with friends.").waitFor(); ok("group with one friend", true);
 });
 const guests = [["Arjun", "Navy bandhgala", "kabir"], ["Sana", "Rose lehenga", "meera"], ["Leo", "Ivory kurta", "dev"]], pages = [];

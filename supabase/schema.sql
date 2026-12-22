@@ -21,6 +21,7 @@ create table if not exists looks (
   owner_token_hash text not null,
   person_path text,
   result_path text,
+  mask_path text,
   input_hash text,
   tryon_id text,
   error_code text,
@@ -32,6 +33,7 @@ create table if not exists looks (
   checked_at timestamptz,
   created_at timestamptz not null
 );
+alter table looks add column if not exists mask_path text;
 create index if not exists looks_event on looks(event_id);
 create table if not exists pieces (
   id uuid primary key,
