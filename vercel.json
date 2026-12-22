@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "functions": { "api/index.js": { "maxDuration": 60, "includeFiles": "public/samples/*.webp" } },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index?__p=:path*" },
+    { "source": "/e/:code", "destination": "/runway" },
+    { "source": "/e/:code/join", "destination": "/join" },
+    { "source": "/e/:code/add", "destination": "/add" },
+    { "source": "/e/:code/making/:look", "destination": "/add" },
+    { "source": "/e/:code/group", "destination": "/group" },
+    { "source": "/e/:code/me", "destination": "/me" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "X-Frame-Options", "value": "DENY" },
+      { "key": "Referrer-Policy", "value": "same-origin" }
+    ] }
+  ]
+}
