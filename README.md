@@ -10,7 +10,7 @@ Built for HackTheFashion Global'26. Try-on by the Clothsy AI API.
 
 ## Run it
 
-You need Node 20 or newer. No keys and no database are needed to start.
+You need Node 22 or newer (Vercel uses 24). No keys and no database are needed to start.
 
 ```bash
 npm install
@@ -66,7 +66,7 @@ See [docs/go-online.md](docs/go-online.md) for every click.
 
 ## How it works
 
-The background is removed in the browser of the person who added the look. Only a small outline is saved; the AI picture itself is never changed. If the outline is not clear, the look shows as a photo card.
+The background is removed in the browser of the person who added the look. Only a small outline is saved; the AI picture itself is never changed. If the outline is not clear, the look shows as a photo card. On "My look" the friend can switch between cut-out and photo card.
 
 ```
 public/     pages, styles and browser code (plain HTML, CSS, JavaScript)

@@ -8,9 +8,9 @@ You need the code on GitHub, a free Supabase account and a free Vercel account. 
 3. Paste all of `supabase/schema.sql` and press **Run**.
 4. Do the same with `supabase/storage.sql`.
 5. Open **Storage**. You should see a bucket called `photos`. It must **not** say "Public".
-6. In the project settings, find the **project URL** and the secret **service role** key. You need them in the next part.
+6. In the project settings, find the **project URL** and the **API keys**. Copy a **secret key** (starts with `sb_secret_`). On older projects it is called `service_role`; both work.
 
-The service role key can read everything. Never put it in the code, a chat or a screenshot.
+This secret key can read everything. Never put it in the code, a chat or a screenshot.
 
 ## 2. Vercel (runs the site)
 1. Open https://vercel.com, sign in with GitHub, and press **Add New > Project**.
@@ -20,10 +20,11 @@ The service role key can read everything. Never put it in the code, a chat or a 
 | Name | Value |
 |---|---|
 | `SUPABASE_URL` | the project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | the service role key |
+| `SUPABASE_SERVICE_ROLE_KEY` | the secret key |
 | `TRYON_MODE` | `mock` |
 
 4. Press **Deploy**.
+5. Share only the short **production** address (like `your-project.vercel.app`). Long addresses with random letters ask visitors to log in to Vercel.
 
 ## 3. Check it
 1. Open the new web address and add `/e/demo`. Six people should stand on the runway.
@@ -36,6 +37,14 @@ The service role key can read everything. Never put it in the code, a chat or a 
 2. Press **Redeploy**. New settings only work after that.
 3. Make one real look first. Each one uses a credit.
 
+## Keep it awake until judging ends
+Supabase pauses free projects after about 7 quiet days. Open your live event every 2 or 3 days until 8 January. If you get a warning email or the site stops, open Supabase and press **Resume**.
+
 ## If something fails
+- **The page asks to log in to Vercel:** you opened a preview address. Use the production address, or check **Settings > Deployment Protection**.
+- **New code is not showing:** check **Settings > Environments > Production** in Vercel and see which Git branch it follows.
+- **"permission denied for table" in the Logs:** `schema.sql` did not finish. Run the whole file again; it is safe to run twice.
+- **Photos do not save:** run `storage.sql` again and check that the bucket is called `photos`.
+- **The site says "paused" or times out:** open Supabase. The project may be paused.
 - **"The database is not set up yet":** a Supabase setting is missing in Vercel. Add it and redeploy.
 - **"Something went wrong on our side":** open the project in Vercel, then **Logs**, and read the newest red line.

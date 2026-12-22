@@ -56,7 +56,7 @@ export async function showCutouts(looks) {
 }
 /** Finds the outline of your own finished look and saves it. If it fails, the photo card stays. */
 export async function makeCutout(look, token) {
-  if (look.display !== "card" || look.mask || !token) return false;
+  if (look.display !== "card" || look.outlined || !token) return false;
   try {
     const { findPerson } = await import("./cutout.js"), mask = await findPerson(look.image);
     if (!mask) return false;
@@ -65,6 +65,7 @@ export async function makeCutout(look, token) {
 }
 
 // ---------- small helpers ----------
+document.addEventListener("click", (e) => { if (e.target.closest("[data-reload]")) location.reload(); });
 let toastTimer;
 export function toast(message) {
   let el = $("#status");
@@ -94,7 +95,7 @@ export const altText = (look) => (look.label === "sample" ? `Sample photo for ${
 export const stateBlock = (title, text, action = "", ghost = true) => `<div class="state">${ghost ? icon.ghost : ""}<h1>${esc(title)}</h1><p>${esc(text)}</p><div class="actions">${action}</div></div>`;
 export const errorBlock = (err) => err.status === 404
   ? stateBlock("We can't find this event.", "Check the link with your friend. The event may also have been deleted.", '<a class="btn" href="/">Go home</a>')
-  : stateBlock("We couldn't open this.", err.message, '<button class="btn" onclick="location.reload()">Try again</button>');
+  : stateBlock("We couldn't open this.", err.message, '<button class="btn" data-reload>Try again</button>');
 
 /** Highest votes first. Same votes = same place, first to join comes first. */
 export function ranking(looks) {

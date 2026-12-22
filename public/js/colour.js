@@ -6,6 +6,7 @@ export function colourName(r, g, b) {
   if (l < 0.13) return "black"; if (l > 0.93) return "white";
   if (d < 14 || s < 0.06) return l > 0.75 ? "white" : "grey";
   if (h >= 20 && h < 62 && l > 0.7 && s < 0.65) return "cream"; if (h >= 12 && h < 45 && l < 0.36) return "brown";
+  if ((h < 12 || h >= 345) && s < 0.5 && l > 0.5) return "pink";
   if (h >= 12 && h < 50 && s < 0.5) return "beige";
   return NAMES.find(([to]) => h < to)[1];
 }

@@ -6,9 +6,9 @@ The sample event uses six free stock photos from Pexels.
 |---|---|
 | Asha | [Pexels 16848927](https://www.pexels.com/photo/studio-shot-of-model-in-jeans-and-jacket-16848927/) |
 | Kabir | [Pexels 17049703](https://www.pexels.com/photo/model-in-wide-leg-pants-17049703/) |
-| Zoya | [Pexels 6503007](https://www.pexels.com/photo/woman-in-white-shirt-and-beige-cargo-pants-6503007/) |
+| Zoya | [Pexels 10877553](https://www.pexels.com/photo/photo-of-a-woman-wearing-a-hoodie-10877553/) |
 | Dev | [Pexels 19461508](https://www.pexels.com/photo/model-in-a-white-printed-shirt-and-cargo-pants-standing-on-tiptoe-19461508/) |
-| Arjun | [Pexels 8093888](https://www.pexels.com/photo/full-shot-of-a-good-looking-man-in-black-leather-jacket-8093888/) |
+| Arjun | [Pexels 9604303](https://www.pexels.com/photo/man-in-green-zip-up-jacket-and-black-pants-standing-9604303/) |
 | Rohan | [Pexels 18584221](https://www.pexels.com/photo/man-wearing-oversized-clothes-in-a-studio-18584221/) |
 
 The photographer's name is on each photo page.

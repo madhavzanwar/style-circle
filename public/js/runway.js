@@ -198,6 +198,8 @@ class RunwaySection extends HTMLElement {
   moveTo(T) { this.target = T; if (this.mode !== "duo") this.setStill(false); this.setIndex(mod(T, this.n)); }
   next() { if (this.n > 1) this.moveTo(Math.round(this.target) + 1); }
   prev() { if (this.n > 1) this.moveTo(Math.round(this.target) - 1); }
+  /** The friend the runway is moving to, also while it is still gliding. */
+  get goal() { return ((Math.round(this.target) % this.n) + this.n) % this.n; }
   go(i) { this.moveTo(Math.round(this.target) + shortest(this.index, i, this.n)); }
   rank(b) { return this.mode === "ring" ? signed(b.a - Math.round(this.target), this.N) : mod(b.a - Math.round(this.target), this.N); }
 

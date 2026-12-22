@@ -202,3 +202,20 @@ test("the outline: only the owner, only when ready, deleted with the look", asyn
   await b("DELETE", `/looks/${look.id}`, undefined, look.ownerToken);
   assert.notEqual((await get(l.mask)).status, 200);
 });
+
+test("the friend can switch between cut-out and photo card", async (t) => {
+  const { tryon, app, b, ev } = await setup(t), PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1]);
+  const look = await newLook(b, ev.code), view = (card, token = look.ownerToken) => b("PUT", `/looks/${look.id}/view`, { card }, token), seen = async () => (await b("GET", `/events/${ev.code}`)).body.looks[0];
+  await b("POST", `/looks/${look.id}/start`, {}, look.ownerToken); tryon.next = done; await skipWait(app, look.id); await b("GET", `/events/${ev.code}`);
+  assert.equal((await view(true)).status, 409, "no outline yet");
+  await b("PUT", `/looks/${look.id}/mask`, PNG, look.ownerToken);
+  assert.equal((await view(true, ev.hostToken)).status, 403); assert.equal((await view("yes")).status, 400);
+  assert.equal((await view(true)).status, 200);
+  let l = await seen(); assert.equal(l.mask, null); assert.equal(l.outlined, true, "so the outline is not made again");
+  assert.equal((await view(false)).status, 200); l = await seen(); assert.ok(l.mask);
+});
+
+test("requests from other sites and from hidden origins are refused", async (t) => {
+  const { b } = await setup(t), body = { name: "x", occasion: "Wedding", hostName: "A" };
+  for (const origin of ["null", "https://evil.example"]) assert.equal((await b("POST", "/events", body, null, { origin })).status, 403);
+});

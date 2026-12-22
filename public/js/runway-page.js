@@ -22,7 +22,7 @@ async function poll() {
       const fresh = await loadEvent(code); if (failed) { failed = false; toast("You are back online"); }
       const same = section ? section.refresh(fresh) : fresh.looks.length === 0 && fresh.making === data.making;
       if (!same && !(section?.zoomed || section?.dragging || section?.voting)) {
-        const active = section?.looks[section.index]?.id, added = fresh.looks.filter((l) => !data.looks.some((o) => o.id === l.id));
+        const active = section?.looks[section.goal]?.id, added = fresh.looks.filter((l) => !data.looks.some((o) => o.id === l.id));
         data = fresh; draw(active); if (added.length) toast(added.length === 1 ? `${added[0].name} joined the runway` : `${added.length} new looks joined`);
       }
     } catch (e) { if (e.status === 404) { main.innerHTML = errorBlock(e); return; } if (e.code === "OFFLINE" && !failed) { failed = true; toast("You are offline. Votes will not save until you are back."); } }
