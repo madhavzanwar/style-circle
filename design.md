@@ -100,7 +100,7 @@ Light theme only (`color-scheme: light`). Colour is never the only signal.
 | Small caps label | 10px, .16em | 9px |
 | Navigation | 14px / 600 | 11px / 600 |
 
-**Decision:** on form screens, body text is 14px and inputs are 16px. Below 16px, iPhones zoom the page when you tap an input.
+**Decision:** on form screens, body text is 14px on desktop and 16px on phones. Inputs are always 16px; below that, iPhones zoom the page when you tap an input.
 
 ---
 
@@ -111,7 +111,7 @@ Light theme only (`color-scheme: light`). Colour is never the only signal.
 - Runway head `44px 56px 0`; controls `6px 44px 30px`; panel side padding 32px. Phone side padding 20px.
 - Side panel 380px. Form column max 560px.
 - Corners are square (0px): buttons, thumbnails, inputs. Exceptions: pins and icon rings (circle), tooltips (999px), phone panel top (20px).
-- Tap areas are at least 44x44.
+- Tap areas are at least 44x44, with 8px between them on form screens.
 - Shadows appear only under feet, pins and tooltips.
 
 ---
@@ -331,6 +331,10 @@ The box is ticked **before** anything is uploaded. A small "How we use your phot
 
 Messages say what happened and what to do next. They never blame the person.
 
+- After an error, the form keeps everything the person typed and the photos they chose.
+- Errors are read out by screen readers, and focus moves to the first field to fix.
+- The waiting screen shows "Step 2 of 3" and tells screen readers it is busy.
+
 ---
 
 ## 11. Accessibility
@@ -403,7 +407,7 @@ The runway itself is our own vanilla JavaScript.
 ## 14. Choices that need your OK
 
 1. **Extra pieces are labels only.** One try-on takes one garment picture, so shoes and jewellery show in the panel but not in the AI picture.
-2. **Event limits:** 12 try-ons per event and 2 tries per friend, to protect our credits.
+2. **Event limits:** 12 try-ons per event and 2 tries per friend, to protect our 100 team credits. We keep about 40 for judges.
 3. **13+ friends** use the 12-place window in section 7.4.
 4. **Phone autoplay:** the spec hides the pause button on phones, so people could not stop the movement. Proposal: the first swipe or tap stops autoplay.
 5. **Adults only:** the consent text asks for 18+. Clothsy requires an adult, and the rules ban pictures of minors.
