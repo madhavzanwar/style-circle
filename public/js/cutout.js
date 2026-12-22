@@ -51,6 +51,12 @@ export async function findPerson(url) {
   return new Promise((r) => c.toBlob(r, "image/png"));
 }
 
+/** True if the photo ends before the feet: a wide part of the person touches the bottom edge. */
+export function cutAtBottom(alpha, w, h, personWidth) {
+  let n = 0; const y = Math.max(0, h - 1 - Math.ceil(h * 0.01));
+  for (let x = 0; x < w; x++) if (alpha[y * w + x] > 127) n++;
+  return n > personWidth * 0.3;
+}
 /** Picture + outline = a person on a clear 9:16 frame, feet near the bottom edge. */
 async function compose(url, maskUrl) {
   const [im, mk] = await Promise.all([load(url), load(maskUrl)]), z = Math.min(1, 1600 / im.naturalHeight), w = Math.round(im.naturalWidth * z), h = Math.round(im.naturalHeight * z);
@@ -76,8 +82,14 @@ async function compose(url, maskUrl) {
     for (const i of done) solid[i] = 1; left = next;
   }
   for (let i = 0; i < alpha.length; i++) d[i * 4 + 3] = alpha[i];
+  const pw = x1 - x0 + 1, ph = y1 - y0 + 1;
+  // No feet in the photo: let the body fade out softly, so it does not look sliced off.
+  if (cutAtBottom(alpha, w, h, pw)) {
+    const from = Math.round(y1 - ph * 0.16);
+    for (let y = from; y < h; y++) { const t = Math.max(0, (y1 - y) / (y1 - from)), k = t * t * (3 - 2 * t); for (let x = 0; x < w; x++) d[(y * w + x) * 4 + 3] *= k; }
+  }
   ga.putImageData(px, 0, 0);
-  const pw = x1 - x0 + 1, ph = y1 - y0 + 1, k = Math.min((FRAME_W - 2 * EDGE) / pw, (FRAME_H - 2 * EDGE) / ph), out = canvas(FRAME_W, FRAME_H), go = out.getContext("2d");
+  const k = Math.min((FRAME_W - 2 * EDGE) / pw, (FRAME_H - 2 * EDGE) / ph), out = canvas(FRAME_W, FRAME_H), go = out.getContext("2d");
   go.imageSmoothingQuality = "high"; go.drawImage(a, x0, y0, pw, ph, (FRAME_W - pw * k) / 2, FRAME_H - EDGE - ph * k, pw * k, ph * k);
   const blob = await new Promise((r) => out.toBlob(r, "image/webp", 0.9));
   return URL.createObjectURL(blob);
