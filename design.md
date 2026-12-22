@@ -83,7 +83,7 @@ Light theme only (`color-scheme: light`). Colour is never the only signal.
 ## 4. Fonts
 
 - **Everything:** `Helvetica, Arial, sans-serif`, weight 400.
-- **Header navigation only:** Inter 600, self-hosted woff2 (`@fontsource/inter`, OFL-1.1). Nothing loads from Google Fonts.
+- **Header only:** the logo is Bodoni Moda 500 and the menu is Jost 400 in small spaced capitals. Both are self-hosted woff2 files (`@fontsource/bodoni-moda`, `@fontsource/jost`, OFL-1.1). Nothing loads from Google Fonts.
 - **500:** piece names, buttons, vote title. **600:** pin numbers, number badges.
 - Counts and tick labels use `tabular-nums`.
 
@@ -396,7 +396,7 @@ What this means for us:
 | [`clothsy-ai`](https://www.npmjs.com/package/clothsy-ai) | MIT | Try-on calls, retries, friendly errors |
 | [`@supabase/supabase-js`](https://github.com/supabase/supabase-js) | MIT | Database and private storage |
 | [`@mediapipe/tasks-vision`](https://www.npmjs.com/package/@mediapipe/tasks-vision) | Apache-2.0 | Background removal in the browser |
-| [`@fontsource/inter`](https://github.com/fontsource/font-files) | OFL-1.1 | Inter 600 font file |
+| [`@fontsource/bodoni-moda` and `@fontsource/jost`](https://github.com/fontsource/font-files) | OFL-1.1 | Logo and menu font files |
 | [`qrcode`](https://github.com/soldair/node-qrcode) | MIT | Event QR code |
 
 These are the package licences. The MediaPipe model file has its own licence, to be checked before we use it.

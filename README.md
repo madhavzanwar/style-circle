@@ -95,6 +95,6 @@ tests/      unit, API and browser tests
 
 ## Thanks
 
-[clothsy-ai](https://www.npmjs.com/package/clothsy-ai), [supabase-js](https://github.com/supabase/supabase-js), [qrcode](https://github.com/soldair/node-qrcode), [Inter](https://github.com/rsms/inter) (OFL). Sample photos: [Pexels](https://www.pexels.com), see [the credits](docs/photo-credits.md). Background removal: [U-2-Net](https://github.com/xuebinqin/U-2-Net) with [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), and [rembg](https://github.com/danielgatis/rembg) models for the sample photos.
+[clothsy-ai](https://www.npmjs.com/package/clothsy-ai), [supabase-js](https://github.com/supabase/supabase-js), [qrcode](https://github.com/soldair/node-qrcode), [Bodoni Moda](https://github.com/indestructible-type/Bodoni), [Jost](https://github.com/indestructible-type/Jost) (OFL). Sample photos: [Pexels](https://www.pexels.com), see [the credits](docs/photo-credits.md). Background removal: [U-2-Net](https://github.com/xuebinqin/U-2-Net) with [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), and [rembg](https://github.com/danielgatis/rembg) models for the sample photos.
 
 MIT licence. See [LICENSE](LICENSE).
