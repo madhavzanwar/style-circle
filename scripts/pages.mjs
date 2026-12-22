@@ -11,7 +11,8 @@ const page = (file, { title, desc, css = [], js, main, preload = "", index = tru
 <title>${title}</title>
 <meta name="description" content="${desc}">${index ? "" : '\n<meta name="robots" content="noindex">'}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>${preload}
+<link rel="preload" href="/fonts/bodoni-moda-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>${preload}
 <link rel="stylesheet" href="/css/base.css">${css.map((c) => `\n<link rel="stylesheet" href="/css/${c}.css">`).join("")}
 </head>
 <body>
