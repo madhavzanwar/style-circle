@@ -72,8 +72,8 @@ export async function shareLink(code, name) {
   return copyLink(code);
 }
 export function niceDate(d) { return d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""; }
-export const labelText = (look) => (look.label === "sample" ? "Sample picture" : "Made with AI");
-export const altText = (look) => (look.label === "sample" ? `Sample drawing for ${look.name}: ${look.title}` : `AI try-on of ${look.name} wearing ${look.title}`);
+export const labelText = (look) => (look.label === "sample" ? "Sample photo" : "Made with AI");
+export const altText = (look) => (look.label === "sample" ? `Sample photo for ${look.name}: ${look.title}` : `AI try-on of ${look.name} wearing ${look.title}`);
 export const stateBlock = (title, text, action = "", ghost = true) => `<div class="state">${ghost ? icon.ghost : ""}<h1>${esc(title)}</h1><p>${esc(text)}</p><div class="actions">${action}</div></div>`;
 export const errorBlock = (err) => err.status === 404
   ? stateBlock("We can't find this event.", "Check the link with your friend. The event may also have been deleted.", '<a class="btn" href="/">Go home</a>')

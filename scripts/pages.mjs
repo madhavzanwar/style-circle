@@ -47,7 +47,7 @@ await Promise.all([
 <li><h3>Compare and vote</h3><p>Every friend stands on the same runway. See who clashes, who shines, and what to swap.</p></li>
 </ol>
 </section>
-<footer class="foot"><p>Built for HackTheFashion Global&#39;26. Try-on by Clothsy AI.</p><a href="/privacy">How we use your photo</a></footer>` }),
+<footer class="foot"><p>Built for HackTheFashion Global&#39;26. Try-on by Clothsy AI. Sample photos from Pexels.</p><a href="/privacy">How we use your photo</a></footer>` }),
   page("create", { title: "Create event — StyleCircle", desc: "Make an event and get a link for your friends.", css: ["home"], js: "create", main: '<div class="page narrow" id="root"></div>' }),
   page("join", { title: "Join — StyleCircle", desc: "Add your look to the runway.", css: ["home"], js: "join", main: '<div id="root"></div>', index: false }),
   page("add", { title: "Add my look — StyleCircle", desc: "Add your photo and your outfit.", css: ["home"], js: "add", main: '<div class="page" id="root"></div>', index: false }),
@@ -65,6 +65,7 @@ await Promise.all([
 <h2>How to delete it</h2><p>Open your event in the same browser, go to My look, and choose Delete. Your photo, look, pieces and the votes for it are removed from StyleCircle straight away. If you changed phone or cleared your browser, ask the host to delete it for you.</p>
 <h2>Adults only</h2><p>You must be 18 or older, and the photo must be of you.</p>
 <h2>Is the picture real?</h2><p>No. It is made with AI, and real fit, colour and fabric can look different. Every one carries a label.</p>
+<h2>The people in the sample event</h2><p>They are models in free stock photos from Pexels. Their names here are made up, and they have no link to StyleCircle.</p>
 <h2>Cookies</h2><p>One cookie, used so each browser gets one vote. No ads and no tracking.</p></div>` }),
 ]);
 console.log("Pages written to public/");

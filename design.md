@@ -279,7 +279,7 @@ Icons are thin line SVGs (1.3 to 1.5 stroke) that we draw ourselves. No emoji as
 
 All use the same header, white page, thin lines and 46px title.
 
-**Home.** Left: title "See the whole group before the day.", one sentence, "Create event", and a "Have a link?" field. Right: live demo runway with drawn figures. Below: three plain steps (Create, Add, Compare).
+**Home.** Left: title "See the whole group before the day.", one sentence, "Create event", and a "Have a link?" field. Right: live demo runway with sample photos. Below: three plain steps (Create, Add, Compare).
 
 **Create event.** Event name, occasion (Wedding, College fest, Farewell, Other), date, your name. After saving: the link, "Copy link", "Share" (phone share menu), a QR code, then "Add my look".
 

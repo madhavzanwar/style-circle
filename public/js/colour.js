@@ -4,7 +4,7 @@ export function colourName(r, g, b) {
   const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 510, d = max - min, s = d / 255 / (1 - Math.abs(2 * l - 1) || 1);
   let h = 0; if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
   if (l < 0.13) return "black"; if (l > 0.93) return "white";
-  if (d < 26 || s < 0.12) return l > 0.75 ? "white" : "grey";
+  if (d < 14 || s < 0.06) return l > 0.75 ? "white" : "grey";
   if (h >= 20 && h < 62 && l > 0.7 && s < 0.65) return "cream"; if (h >= 12 && h < 45 && l < 0.36) return "brown";
   return NAMES.find(([to]) => h < to)[1];
 }

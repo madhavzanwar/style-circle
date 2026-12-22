@@ -4,7 +4,7 @@ See the whole group before the day.
 
 One person makes an event and shares a link. Each friend adds a photo and an outfit. AI shows everyone wearing their outfit, together on one runway, and the group votes.
 
-![The StyleCircle runway with six sample looks](docs/runway.png)
+![The StyleCircle runway with six sample looks (free stock photos)](docs/runway.jpg)
 
 Built for HackTheFashion Global'26. Try-on by the Clothsy AI API.
 
@@ -19,7 +19,7 @@ npm run dev
 
 Open http://localhost:3000. The sample event is at http://localhost:3000/e/demo.
 
-This is **test mode**: a try-on takes 3 seconds and gives back a drawn sample picture. Nothing leaves your computer. Data is saved in `.data/`; delete that folder to start fresh.
+This is **test mode**: a try-on takes 3 seconds and gives back a sample photo of someone else. Nothing leaves your computer. Data is saved in `.data/`; delete that folder to start fresh.
 
 ## Try each part
 
@@ -69,7 +69,7 @@ public/     pages, styles and browser code (plain HTML, CSS, JavaScript)
 api/        one Vercel function that passes requests to lib/app.js
 lib/        server: routes, try-on engines (mock and live), storage (local and Supabase)
 supabase/   database tables, rules and private photo storage
-scripts/    local server, sample drawings, page builder
+scripts/    local server, page builder
 tests/      unit, API and browser tests
 ```
 
@@ -91,6 +91,6 @@ tests/      unit, API and browser tests
 
 ## Thanks
 
-[clothsy-ai](https://www.npmjs.com/package/clothsy-ai), [supabase-js](https://github.com/supabase/supabase-js), [qrcode](https://github.com/soldair/node-qrcode), [Inter](https://github.com/rsms/inter) (OFL). The sample people are our own drawings.
+[clothsy-ai](https://www.npmjs.com/package/clothsy-ai), [supabase-js](https://github.com/supabase/supabase-js), [qrcode](https://github.com/soldair/node-qrcode), [Inter](https://github.com/rsms/inter) (OFL). Sample photos: [Pexels](https://www.pexels.com), see [the credits](docs/photo-credits.md). Backgrounds removed with [rembg](https://github.com/danielgatis/rembg) models.
 
 MIT licence. See [LICENSE](LICENSE).
