@@ -1,0 +1,2 @@
+import { altText, esc, labelText } from "./common.js";
+export const personCard = (l, { href, extra = "" } = {}) => `<${href ? `a href="${href}"` : "div"} class="person"><span class="fig${l.display === "card" ? " card" : ""}"><img src="${esc(l.image)}" alt="${esc(altText(l))}" loading="lazy"><span class="pill">${labelText(l)}</span></span><b>${esc(l.name)}</b><small>${esc(l.title)}</small>${extra}</${href ? "a" : "div"}>`;

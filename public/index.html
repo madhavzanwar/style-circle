@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>StyleCircle — See the whole group before the day</title>
+<meta name="description" content="One event, one link, everyone&#39;s look on one runway.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/samples/asha.webp" as="image" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/runway.css">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+<header class="site-header shopify-section-group-header-group"></header>
+<main id="main">
+<section class="hero">
+<div class="hero-copy">
+<h1 class="title">See the whole group before the day.</h1>
+<p class="lead">Make an event and share one link. Everyone adds a photo and an outfit, and you all see how you look, together.</p>
+<div class="actions"><a class="btn" href="/create">Create event</a><a class="btn quiet" href="/e/demo">See a sample runway</a></div>
+<form class="have" novalidate>
+<label for="link">Have a link or code?</label>
+<div><input class="input" id="link" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-err"><button class="btn quiet">Open</button></div>
+<p class="err" id="link-err" role="alert" hidden></p>
+</form>
+</div>
+<div class="hero-stage"><runway-section compact></runway-section></div>
+</section>
+<section class="how" aria-labelledby="how-title">
+<h2 id="how-title" class="sr">How it works</h2>
+<ol>
+<li><h3>Make the event</h3><p>Name it, pick the date, and send the link to your group chat. Nobody needs an account.</p></li>
+<li><h3>Everyone adds a look</h3><p>One full-body photo and one outfit photo. AI shows you wearing it in about half a minute.</p></li>
+<li><h3>Compare and vote</h3><p>Every friend stands on the same runway. See who clashes, who shines, and what to swap.</p></li>
+</ol>
+</section>
+<footer class="foot"><p>Built for HackTheFashion Global&#39;26. Try-on by Clothsy AI.</p><a href="/privacy">How we use your photo</a></footer></main>
+<noscript><p style="padding:40px">StyleCircle needs JavaScript to show the runway.</p></noscript>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
