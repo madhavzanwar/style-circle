@@ -17,10 +17,10 @@ const section = async (name, fn) => { try { await fn(); } catch (e) { ok(name + 
 // These two only use the sample event, so they run next to the main story.
 const controls = section("runway controls", async () => {
   const p = await open(); await p.goto(BASE + "/e/demo"); await p.waitForSelector(".rw--still"); const names = [];
-  await p.click("[data-rw-auto]"); await p.click("[data-rw-next]"); names.push(await front(p)); await p.click("[data-rw-prev]"); await p.click("[data-rw-prev]"); names.push(await front(p)); ok("arrows go round both ways", names.join() === "Kabir,Tara", names.join());
+  await p.click("[data-rw-auto]"); await p.click("[data-rw-next]"); names.push(await front(p)); await p.click("[data-rw-prev]"); await p.click("[data-rw-prev]"); names.push(await front(p)); ok("arrows go round both ways", names.join() === "Kabir,Rohan", names.join());
   await p.waitForSelector(".rw--still"); await p.focus(".rw__stage"); await p.keyboard.press("ArrowRight"); ok("arrow keys work", (await front(p)) === "Asha"); await p.waitForSelector(".rw--still"); await p.waitForTimeout(200);
   const b = await p.locator(".rw__stage").boundingBox(), y = b.y + b.height * 0.6; await p.mouse.move(b.x + b.width * 0.6, y); await p.mouse.down(); for (let i = 1; i <= 12; i++) { await p.mouse.move(b.x + b.width * 0.6 - i * 24, y); await p.waitForTimeout(16); } await shot(p, "dragging"); await p.waitForTimeout(120); await p.mouse.up(); ok("drag changes the look", (await front(p)) === "Kabir", await front(p));
-  await p.waitForSelector(".rw--still"); await p.waitForTimeout(150); const side = await p.locator('.rw__model[data-i="2"][style*="visibility: visible"] .rw__hit').first().boundingBox(); await p.mouse.click(side.x + side.width / 2, side.y + side.height / 2); ok("clicking a friend at the side brings them forward", (await front(p)) === "Meera", await front(p));
+  await p.waitForSelector(".rw--still"); await p.waitForTimeout(150); const side = await p.locator('.rw__model[data-i="2"][style*="visibility: visible"] .rw__hit').first().boundingBox(); await p.mouse.click(side.x + side.width / 2, side.y + side.height / 2); ok("clicking a friend at the side brings them forward", (await front(p)) === "Zoya", await front(p));
   await p.waitForSelector(".rw--still"); await p.locator(".rw__hero.is-on .rw__zoom").click(); await p.waitForTimeout(1800); ok("popup takes focus", await p.evaluate(() => document.activeElement.className === "rw__lb-close")); await p.locator(".rw__lb .rw__pin").nth(2).click(); ok("pin lights its row", await p.locator('.rw__look-panel:not([hidden]) [data-rw-card="3"].is-hot').count() === 1);
   await p.keyboard.press("Escape"); await p.waitForTimeout(1100); ok("Escape closes the popup and gives focus back", await p.evaluate(() => document.activeElement.classList.contains("rw__stage") && !document.querySelector(".rw__lb-model")));
   const q = await open(); await q.goto(BASE + "/e/demo"); await q.waitForSelector("runway-section"); await q.mouse.move(300, 40); await q.waitForTimeout(6500); ok("autoplay moves on", (await front(q)) !== "Asha");
@@ -53,16 +53,16 @@ await section("empty states", async () => {
 });
 await section("add look", async () => {
   await host.goto(`${BASE}/e/${code}/add`); await host.click("[data-go]"); ok("add form lists every missing thing", (await host.locator(".err:visible").count()) === 5); await shot(host, "add-errors", true);
-  await add(host, "Neha", "Green anarkali", "asha", { extra: "Gold juttis" }); await shot(host, "add-filled", true); await host.click("[data-go]"); await host.getByText("Trying on your outfit").waitFor(); await shot(host, "making");
+  await add(host, "Neha", "Purple puffer", "asha", { extra: "White sneakers" }); await shot(host, "add-filled", true); await host.click("[data-go]"); await host.getByText("Trying on your outfit").waitFor(); await shot(host, "making");
   await host.waitForSelector("runway-section"); await host.waitForTimeout(1500); ok("the background is removed", await host.locator(".rw__hero").count() === 1 && await host.locator(".is-card").count() === 0); ok("one look, no arrows", (await host.locator("[data-rw-next]").count()) === 0); ok("extra piece is marked", await host.getByText("Not in the AI picture").isVisible()); await shot(host, "one-look");
   await host.goto(`${BASE}/e/${code}/group`); await host.getByText("Better with friends.").waitFor(); ok("group with one friend", true);
 });
-const guests = [["Arjun", "Navy bandhgala", "kabir"], ["Sana", "Rose lehenga", "meera"], ["Leo", "Ivory kurta", "dev"]], pages = [];
+const guests = [["Arjun", "Red jacket", "kabir"], ["Sana", "Beige cargos", "zoya"], ["Leo", "White shirt", "dev"]], pages = [];
 await section("failed try-on", async () => {
   const p = await open(phone); pages.push(p); await p.goto(`${BASE}/e/${code}/join`); await p.getByRole("link", { name: "Add my look" }).waitFor(); await p.waitForTimeout(500); await shot(p, "m-join"); ok("join page fits the phone", !(await wide(p)));
   await add(p, "Arjun", "Navy test-fail", "kabir"); await shot(p, "m-add", true); ok("add page fits the phone", !(await wide(p))); await p.click("[data-go]"); await p.getByRole("heading", { name: "This one didn't work" }).waitFor(); await shot(p, "m-failed");
   await p.click("[data-back]"); ok("typed text and photos are kept", (await p.inputValue("#fn")) === "Arjun" && (await p.locator(".drop.has").count()) === 2);
-  await p.fill("#ot", "Navy bandhgala"); await p.click("[data-go]"); await p.waitForSelector("runway-section"); await p.waitForTimeout(1500); await shot(p, "m-two-looks"); ok("works after a failed try", (await p.locator(".rw__model").count()) === 2);
+  await p.fill("#ot", "Red jacket"); await p.click("[data-go]"); await p.waitForSelector("runway-section"); await p.waitForTimeout(1500); await shot(p, "m-two-looks"); ok("works after a failed try", (await p.locator(".rw__model").count()) === 2);
 });
 await section("two looks on desktop", async () => { await host.goto(`${BASE}/e/${code}`); await host.waitForSelector("runway-section"); await host.waitForTimeout(1500); await shot(host, "two-looks"); });
 await section("more friends", async () => {
@@ -79,7 +79,7 @@ await section("vote and like", async () => {
 });
 await section("replace and delete", async () => {
   await host.goto(`${BASE}/e/${code}/me`); await host.waitForSelector(".mine"); await shot(host, "me", true); await host.getByText("Try another outfit").click(); await host.waitForSelector("form"); ok("name is filled in for another outfit", (await host.inputValue("#fn")) === "Neha");
-  await host.setInputFiles('[name="person"]', pic("tara")); await host.setInputFiles('[name="outfit"]', pic("tara-1")); await host.fill("#ot", "Lilac saree"); await host.check('[name="consent"]'); await host.click("[data-go]"); await host.waitForSelector("runway-section"); ok("new outfit takes the old one's place", (await host.locator(".rw__hero").count()) === 4);
+  await host.setInputFiles('[name="person"]', pic("rohan")); await host.setInputFiles('[name="outfit"]', pic("rohan-1")); await host.fill("#ot", "White tee"); await host.check('[name="consent"]'); await host.click("[data-go]"); await host.waitForSelector("runway-section"); ok("new outfit takes the old one's place", (await host.locator(".rw__hero").count()) === 4);
   const g = pages[0]; await g.goto(`${BASE}/e/${code}/me`); await g.click("[data-del]"); await g.waitForTimeout(600); await shot(g, "m-delete"); await g.getByRole("button", { name: "Delete it" }).click(); await g.getByText("You have no look here yet").waitFor(); ok("a friend can delete their look", true);
   await host.goto(`${BASE}/e/${code}/me`); await host.click("[data-hostdel] >> nth=0"); await host.getByRole("button", { name: "Remove it" }).click(); await host.getByText("Look removed").waitFor(); ok("host can remove a look", true);
   await host.click("[data-delevent]"); await host.getByRole("button", { name: "Delete event" }).click(); await host.waitForURL(BASE + "/"); await host.goto(`${BASE}/e/${code}`); await host.getByText("We can't find this event").waitFor(); ok("host can delete the event", true);

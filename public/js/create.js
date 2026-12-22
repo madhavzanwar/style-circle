@@ -4,7 +4,7 @@ header("create");
 const root = $("#root"), today = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 root.innerHTML = `<h1 class="title">Create your event</h1><p class="lead">You get one link to send to your friends.</p>
 <form class="stack" novalidate>
-<div class="field"><label for="name">Event name</label><input class="input" id="name" name="name" maxlength="60" placeholder="Riya's wedding" aria-describedby="err-name">${errSlot("name")}</div>
+<div class="field"><label for="name">Event name</label><input class="input" id="name" name="name" maxlength="60" placeholder="Freshers' fest" aria-describedby="err-name">${errSlot("name")}</div>
 <fieldset class="field"><legend style="margin-bottom:9px">What is it?</legend><div class="choices">${["Wedding", "College fest", "Farewell", "Other"].map((o, i) => `<label><input type="radio" name="occasion" value="${o}"${i ? "" : " checked"}><span>${o}</span></label>`).join("")}</div></fieldset>
 <div class="two"><div class="field"><label for="date">Date (optional)</label><input class="input" id="date" name="date" type="date" min="${today}" aria-describedby="err-date">${errSlot("date")}</div>
 <div class="field"><label for="host">Your name</label><input class="input" id="host" name="hostName" maxlength="30" autocomplete="given-name" aria-describedby="err-hostName">${errSlot("hostName")}</div></div>

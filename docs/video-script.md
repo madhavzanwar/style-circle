@@ -4,7 +4,7 @@ Record after the real Clothsy API works. Use real results of adults who said yes
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | The runway, turning slowly | "Six friends, one wedding. What will we look like together? A group chat can't show you. StyleCircle can." |
+| 0:00 | The runway, turning slowly | "Six friends, one college fest. What will we look like together? A group chat can't show you. StyleCircle can." |
 | 0:12 | Create event, link and QR code | "I make an event and get one link. No accounts." |
 | 0:25 | A phone opens the link and picks two photos | "My friend adds one photo of themselves and one of the outfit." |
 | 0:42 | Consent box, close up | "They agree first, and they can delete everything later." |
