@@ -24,7 +24,8 @@ This secret key can read everything. Never put it in the code, a chat or a scree
 | `TRYON_MODE` | `mock` |
 
 4. Press **Deploy**.
-5. Share only the short **production** address (like `your-project.vercel.app`). Long addresses with random letters ask visitors to log in to Vercel.
+5. Open **Settings > Functions** and pick the region closest to your Supabase project (Mumbai is `bom1`), then redeploy. A server far from the database makes every page about 8 times slower.
+6. Share only the short **production** address (like `your-project.vercel.app`). Long addresses with random letters ask visitors to log in to Vercel.
 
 ## 3. Check it
 1. Open the new web address and add `/e/demo`. Six people should stand on the runway.
@@ -34,8 +35,9 @@ This secret key can read everything. Never put it in the code, a chat or a scree
 
 ## 4. When the Clothsy key arrives
 1. In Vercel, add `CLOTHSY_API_KEY` and change `TRYON_MODE` to `live`.
-2. Press **Redeploy**. New settings only work after that.
-3. Make one real look first. Each one uses a credit.
+2. Test-mode tries count towards the limit of 60. Set it back to zero in the Supabase SQL Editor: `update usage set used = 0 where id = 1;`
+3. Press **Redeploy**. New settings only work after that.
+4. Make one real look first. Each one uses a credit.
 
 ## Keep it awake until judging ends
 Supabase pauses free projects after about 7 quiet days. Open your live event every 2 or 3 days until 8 January. If you get a warning email or the site stops, open Supabase and press **Resume**.

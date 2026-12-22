@@ -4,9 +4,10 @@ import { mkdirSync } from "node:fs";
 let chromium;
 try { ({ chromium } = await import("playwright")); } catch { ({ chromium } = createRequire(import.meta.url)("playwright")); }
 const BASE = process.env.BASE || "http://localhost:3000", OUT = process.env.SHOTS; if (OUT) mkdirSync(OUT, { recursive: true });
+const WAIT = BASE.includes("localhost") ? 15000 : 40000; // online, photos and the cut-out model have to travel
 const browser = await chromium.launch(); let bad = 0; const errors = [];
 const ok = (name, cond, extra = "") => { if (!cond) bad++; console.log(`${cond ? "ok  " : "FAIL"} ${name}${cond ? "" : " " + extra}`); };
-const open = async (o = {}) => { const c = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errors.push(p.url() + " " + e.message)); p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(p.url() + " " + m.text()); }); return p; };
+const open = async (o = {}) => { const c = await browser.newContext({ viewport: { width: 1366, height: 768 }, ...o }); const p = await c.newPage(); p.setDefaultTimeout(WAIT); p.on("pageerror", (e) => errors.push(p.url() + " " + e.message)); p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(p.url() + " " + m.text()); }); return p; };
 const shot = (p, n, full) => OUT && p.screenshot({ path: `${OUT}/${n}.png`, fullPage: full });
 const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
@@ -67,7 +68,7 @@ await section("failed try-on", async () => {
 await section("two looks on desktop", async () => { await host.goto(`${BASE}/e/${code}`); await host.waitForSelector("runway-section"); await host.waitForTimeout(1500); await shot(host, "two-looks"); });
 await section("more friends", async () => {
   for (const [n, t, ph] of guests.slice(1)) { const p = await open(); pages.push(p); await add(p, n, t, ph); await p.click("[data-go]"); await p.waitForSelector("runway-section"); }
-  await host.waitForFunction(() => document.querySelectorAll(".rw__hero").length === 4, null, { timeout: 16000 }); ok("new looks appear by themselves", true); await host.waitForTimeout(2000); await host.evaluate(() => { const s = document.querySelector("runway-section"); s.engage(); s.go(0); }); await host.waitForTimeout(1500);
+  await host.waitForFunction(() => document.querySelectorAll(".rw__hero").length === 4, null, { timeout: WAIT + 1000 }); ok("new looks appear by themselves", true); await host.waitForTimeout(2000); await host.evaluate(() => { const s = document.querySelector("runway-section"); s.engage(); s.go(0); }); await host.waitForTimeout(1500);
   ok("a redraw while gliding keeps the chosen friend", await host.evaluate(() => { const s = document.querySelector("runway-section"); s.go(2); const id = s.looks[s.goal].id; s.show(s.data, id); return s.goal === 2 && s.index === 2; })); await host.waitForTimeout(1200); ok("someone stands in front after that", await host.locator(".rw__hero.is-on").isVisible()); await shot(host, "four-looks");
 });
 await section("vote and like", async () => {
