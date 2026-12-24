@@ -1,5 +1,5 @@
 // <runway-section>: the ring, the phone line, the popup, the side panel and voting.
-import { $, $$, altText, api, calm, copyLink, esc, headerCount, icon, keys, labelText, plural, shareLink, toast } from "./common.js";
+import { $, $$, altText, api, calm, copyLink, esc, headerCount, icon, keys, labelText, plural, shareLink, toast, whenText } from "./common.js";
 import { bodyCount, clamp, linePose, mod, ringPose, shortest, signed, spring } from "./ring.js";
 
 const two = (n) => String(n).padStart(2, "0");
@@ -43,19 +43,19 @@ class RunwaySection extends HTMLElement {
     if (this.compact) return `<div class="rw__sticky"><div class="rw__grid"><div class="rw__left">${live}${stage}${popup}</div></div></div>`;
 
     const making = this.data.making;
-    const head = `<div class="rw__head"><div class="rw__intro"><p class="rw__eyebrow">${esc(event.name)}</p><h1 class="rw__title">Our Looks.</h1><p class="rw__sub">Everyone's looks in one place. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Open"} a look, then a pin, to see the piece.<span data-making>${making ? ` ${plural(making, "look")} being made.` : ""}</span></p></div>${live}
-      <div class="rw__cta-row">${event.code === "demo" ? '<a class="btn quiet small" href="/create">Create your event</a>' : `<a class="btn quiet small" href="/e/${event.code}/${mine ? "me" : "add"}">${mine ? "My look" : "Add my look"}</a><button class="btn quiet small" data-share>Share link</button>`}</div></div>`;
+    const head = `<div class="rw__head"><div class="rw__intro"><p class="rw__eyebrow">${esc(event.name)}${event.date ? ` · ${whenText(event.date)}` : ""}</p><h1 class="rw__title">Our Looks.</h1><p class="rw__sub">Everyone's looks in one place. ${matchMedia("(pointer: coarse)").matches ? "Tap" : "Open"} a look, then a pin, to see the piece.</p><p class="rw__sub rw__making" data-making>${making ? `${plural(making, "look")} being made.` : ""}</p></div>${live}
+      <div class="rw__cta-row"><a class="btn quiet small" href="/e/${event.code}/group">Group view</a>${event.code === "demo" ? '<a class="btn quiet small" href="/create">Create your event</a>' : `<a class="btn quiet small" href="/e/${event.code}/${mine ? "me" : "add"}">${mine ? "My look" : "Add my look"}</a><button class="btn quiet small" data-share><span>Share<span class="wide-only"> link</span></span></button>`}</div></div>`;
     const controls = this.n > 2 ? `<div class="rw__controls"><button class="rw__icon" data-rw-prev aria-label="Previous look">${icon.left}</button>
       <div class="rw__ticks">${L.map((l, i) => `<button class="rw__tick" data-rw-tick="${i}" aria-current="false" aria-label="Look ${i + 1}: ${esc(l.name)}"><span class="rw__tick-bar"></span><span class="rw__tick-label">${two(i + 1)}<span class="rw__tick-name">${NB}${esc(l.name)}</span></span></button>`).join("")}</div>
       <button class="rw__icon rw__auto" data-rw-auto aria-pressed="false" aria-label="Autoplay"><svg class="play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z"/></svg></button>
       <button class="rw__icon" data-rw-next aria-label="Next look">${icon.right}</button></div>` : '<div class="rw__controls" style="min-height:44px"></div>';
     const row = (l, p, j) => `<li class="rw__item" data-rw-card="${j + 1}" style="--i:${j + 1}"><span class="rw__media">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="blank" aria-hidden="true">${esc([...p.name][0] || "")}</span>`}<span class="rw__num">${j + 1}</span></span>
       <span class="rw__info"><span class="rw__type">${esc(p.category)}</span><span class="rw__name">${esc(p.name)}</span><span class="rw__price">Added by ${esc(l.name)}<small data-likes>${this.pieceNote(p)}</small></span></span>
-      <button class="rw__add" data-rw-add="${p.id}" aria-pressed="${p.liked}" aria-label="Like this piece: ${esc(p.name)}"><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="check-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></button></li>`;
+      <button class="rw__add" data-rw-add="${p.id}" aria-pressed="${p.liked}" aria-label="Like this piece: ${esc(p.name)}"><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><svg class="check-i" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button></li>`;
     const panel = `<aside class="rw__panel" aria-label="In this look"><div class="rw__panel-inner"><div class="rw__panel-head"><h2 class="rw__panel-title">In this look</h2><span class="rw__label" data-rw-pieces></span></div>
       ${L.map((l, i) => `<div class="rw__look-panel" data-rw-panel="${i}" hidden><div class="rw__mhead"><span class="rw__mhead-title">${esc(l.name)}</span><span class="rw__label">${plural(l.pieces.length, "piece")}</span></div>
       <ul class="rw__items" role="list">${l.pieces.map((p, j) => row(l, p, j)).join("")}</ul>
-      <div class="rw__bundle"><div class="rw__bundle-row"><div><p class="rw__bundle-title">Love this look?</p><p class="rw__bundle-note">One vote per person</p></div><span class="rw__total" data-votes></span></div><button class="btn rw__vote" data-rw-vote="${l.id}"></button></div></div>`).join("")}</div></aside>`;
+      <div class="rw__bundle"><div class="rw__bundle-row"><div><p class="rw__bundle-title">Love this look?</p><p class="rw__bundle-note" data-note></p></div><span class="rw__total" data-votes></span></div><button class="btn rw__vote" data-rw-vote="${l.id}"></button></div></div>`).join("")}</div></aside>`;
     return `<div class="rw__sticky"><div class="rw__grid"><div class="rw__left">${head}${stage}${controls}${popup}</div>${panel}</div></div>`;
   }
   pieceNote(p) { return [p.likes ? plural(p.likes, "like") : "", p.triedOn ? "" : "Not in the AI picture"].filter(Boolean).join(" · "); }
@@ -118,7 +118,7 @@ class RunwaySection extends HTMLElement {
     this.mobile = vw <= 749;
     if (!this.compact) {
       const head = $(".site-header")?.offsetHeight || 0;
-      this.style.setProperty("--rw-frame-h", `${this.mobile ? Math.round(1.09 * this.vh) : Math.max(380, innerHeight - head)}px`);
+      this.style.setProperty("--rw-frame-h", `${this.mobile ? Math.max(600, this.vh - head) : Math.max(380, innerHeight - head)}px`);
     }
     const mode = this.n <= 2 ? "duo" : this.mobile && !this.compact ? "line" : "ring";
     if (mode !== this.mode) { this.mode = mode; for (const b of this.bodies) this.placeInLine(b); }
@@ -303,6 +303,7 @@ class RunwaySection extends HTMLElement {
       const p = $(`[data-rw-panel="${i}"]`, this); if (!p) return;
       const mine = this.data.myVote === l.id, b = $("[data-rw-vote]", p), text = mine ? "Your vote is in" : this.data.myVote ? "Move my vote here" : "Vote for this look";
       $("[data-votes]", p).textContent = plural(l.votes, "vote");
+      $("[data-note]", p).textContent = this.data.myVote ? "You can move your vote any time" : "One vote per person";
       if (b.dataset.t !== text) { b.dataset.t = text; b.innerHTML = `${text}${mine ? "" : icon.right}`; }
       b.classList.toggle("is-mine", mine); b.setAttribute("aria-disabled", String(mine)); b.style.opacity = 1;
       l.pieces.forEach((x) => { const a = $(`[data-rw-add="${x.id}"]`, p); a.setAttribute("aria-pressed", String(x.liked)); $("[data-likes]", a.closest("li")).textContent = this.pieceNote(x); });
@@ -331,7 +332,7 @@ class RunwaySection extends HTMLElement {
     if (this.voting || this.looks.some((l) => l.pieces.some((p) => p.busy))) return true;
     this.data.myVote = data.myVote; this.data.making = data.making;
     data.looks.forEach((l, i) => { this.looks[i].votes = l.votes; l.pieces.forEach((p, j) => Object.assign(this.looks[i].pieces[j], { likes: p.likes, liked: p.liked })); });
-    const m = $("[data-making]", this), t = data.making ? ` ${plural(data.making, "look")} being made.` : ""; if (m.textContent !== t) m.textContent = t;
+    const m = $("[data-making]", this), t = data.making ? `${plural(data.making, "look")} being made.` : ""; if (m.textContent !== t) m.textContent = t;
     this.renderVotes(); return true;
   }
 

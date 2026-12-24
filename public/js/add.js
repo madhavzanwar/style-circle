@@ -14,10 +14,11 @@ function showForm() {
     <div class="field"><span class="flabel">You</span>${drop("person", "Photo of you", manIcon, "Choose a photo")}${errSlot("person")}<ul class="tips"><li>Full body, facing the camera</li><li>Good light, only you in it</li></ul></div>
     <div class="field"><span class="flabel">Your outfit</span>${drop("outfit", "Photo of your outfit", outfitIcon, "Choose a photo")}${errSlot("outfit")}<ul class="tips"><li>Flat or on a hanger</li><li>One garment works best</li></ul></div></div></div>
   <div class="stack" style="margin:0">
-    <div class="field"><label for="fn">Your name</label><input class="input" id="fn" name="friendName" maxlength="30" autocomplete="given-name" value="${esc(old?.name || "")}" aria-describedby="err-friendName">${errSlot("friendName")}</div>
+    <div class="field"><label for="fn">Your name</label><input class="input" id="fn" name="friendName" maxlength="30" autocomplete="given-name" value="${esc(old?.name || keys.name())}" aria-describedby="err-friendName">${errSlot("friendName")}</div>
     <div class="field"><label for="ot">What is the outfit?</label><input class="input" id="ot" name="outfitTitle" maxlength="120" placeholder="Black oversized shirt" aria-describedby="ot-h err-outfitTitle"><span class="hint" id="ot-h">Say the colour and the type. It helps the AI place it well.</span>${errSlot("outfitTitle")}</div>
     <div class="field"><span class="flabel">Shoes, jewellery or a bag (optional)</span><span class="hint">Friends see these in your list. They are not in the AI picture.</span><div class="stack" style="margin:0;gap:14px" data-extras></div>${errSlot("extras")}<button type="button" class="btn quiet small" data-more style="justify-self:start">Add a piece</button></div>
-    <div class="field"><label class="check"><input type="checkbox" name="consent" aria-describedby="err-consent"><span>I am 18 or older, this is my own photo, and I have the right to use both pictures. I agree that StyleCircle sends them to Clothsy AI to make my try-on picture. StyleCircle keeps my photo and the result in private storage and shows the result to people with this event link. I can delete them from StyleCircle at any time. Clothsy's copy of the pictures I upload is deleted automatically within 35 days. <a href="/privacy" target="_blank" style="text-decoration:underline">How we use your photo</a></span></label>${errSlot("consent")}</div>
+    <div class="field"><label class="check"><input type="checkbox" name="consent" aria-describedby="agree err-consent"><span>I am 18 or older, this is my own photo, I have the right to use both pictures, and I agree to the points below.</span></label>
+      <ul class="tips agree" id="agree"><li>StyleCircle sends both pictures to Clothsy AI to make my try-on picture.</li><li>StyleCircle keeps my photo and the result in private storage, and shows the result to people with this event link.</li><li>I can delete them from StyleCircle at any time. Clothsy's copy is deleted automatically within 35 days.</li></ul><a class="link" href="/privacy" target="_blank">How we use your photo</a>${errSlot("consent")}</div>
     ${data.mode === "mock" ? '<p class="note">Test mode is on: you will see your own photo without the new outfit, and nothing is sent to Clothsy.</p>' : ""}
     ${errSlot("form")}<button class="btn wide" data-go>Make my look</button></div></form>`;
   const form = $("form");
@@ -55,7 +56,7 @@ async function submit(form) {
   try {
     if (draft) { await api("DELETE", `/looks/${draft}`, undefined, keys.look(draft)).catch(() => {}); keys.dropLook(draft); draft = null; }
     const look = await api("POST", `/events/${code}/looks`, { friendName: name, outfitTitle: title, consent: true, extras: extras.map(({ name: n, category }) => ({ name: n, category })), replaces: replaces || undefined }, replaces ? keys.look(replaces) : null);
-    draft = look.id; keys.saveLook(look.id, look.ownerToken, code);
+    draft = look.id; keys.saveLook(look.id, look.ownerToken, code); keys.saveName(name);
     await Promise.all([["person", photos.person], ["1", photos.outfit], ...extras.map((x, i) => [String(i + 2), x.photo])].filter(([, p]) => p).map(([k, p]) => api("PUT", `/looks/${look.id}/photo/${k}`, p.blob, look.ownerToken)));
     await api("POST", `/looks/${look.id}/start`, {}, look.ownerToken);
     history.pushState(null, "", `/e/${code}/making/${look.id}`); making(look.id, form);
@@ -68,6 +69,7 @@ async function making(id, form) {
   if (!token) { root.innerHTML = stateBlock("This look belongs to another browser.", "Open the runway to see it when it is ready.", `<a class="btn" href="/e/${code}">Open the runway</a>`, false); return; }
   const back = () => { live = false; removeEventListener("popstate", back); if (form) { history.replaceState(null, "", `/e/${code}/add${replaces ? `?replace=${replaces}` : ""}`); root.replaceChildren(...kept); scrollTo(0, 0); } else location.href = `/e/${code}/add`; };
   const kept = [...root.childNodes]; if (form) addEventListener("popstate", back);
+  const clock = setInterval(() => { const s = $("[data-sec]", root); if (!live) clearInterval(clock); else if (s) s.textContent = `${Math.round((Date.now() - started) / 1000)} seconds so far`; }, 1000);
   const view = (html) => { if (html !== shown) { shown = html; root.innerHTML = html; } };
   scrollTo(0, 0);
   let fails = 0, warm = false;
@@ -77,7 +79,7 @@ async function making(id, form) {
     if (!live) return;
     if (l.status === "ready") {
       view(frame(l, 3, "Getting the runway ready", "Placing you next to your friends.")); await Promise.all([makeCutout(l, token), new Promise((r) => setTimeout(r, 900))]);
-      if (l.id !== replaces && replaces) keys.dropLook(replaces); if (live) location.replace(`/e/${code}#look=${id}`); return;
+      if (l.id !== replaces && replaces) keys.dropLook(replaces); sessionStorage.setItem("sc:new", id); if (live) location.replace(`/e/${code}#look=${id}`); return;
     }
     if (l.status === "failed" || l.status === "draft") {
       view(`<div class="making"><h1 tabindex="-1">${l.status === "draft" ? "Your photos didn't arrive." : "This one didn't work."}</h1><p class="lead" style="margin:0" role="alert">${esc(whyOnly(l.error?.message) || "Please add them again.")}</p><div class="actions" style="justify-content:center">${l.status === "failed" ? '<button class="btn" data-again>Try again</button>' : ""}<button class="btn quiet" data-back>Change photos</button></div><p class="note">${l.triesLeft} of your tries left.</p></div>`);
@@ -94,7 +96,7 @@ async function making(id, form) {
 }
 // After "Try again" the form must still be the one we go back to.
 function making2(id, form, kept) { if (form) root.replaceChildren(...kept); making(id, form); }
-const frame = (l, step, title, text) => `<div class="making" aria-busy="${step < 3}"><div class="frame"><img src="${esc(step === 3 ? l.image : l.person)}" alt=""></div><div class="steps" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div><div role="status"><p class="note">Step ${step} of 3</p><h1 style="margin:8px 0 10px">${title}</h1><p class="note">${text}</p></div>${step < 3 ? `<a class="link" href="/e/${code}">Go to the runway</a>` : ""}</div>`;
+const frame = (l, step, title, text) => `<div class="making" aria-busy="${step < 3}"><div class="frame"><img src="${esc(step === 3 ? l.image : l.person)}" alt=""></div><div class="steps" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div><div role="status"><p class="note">Step ${step} of 3</p><h1 style="margin:8px 0 10px">${title}</h1><p class="note">${text}</p></div>${step < 3 ? '<p class="note" data-sec aria-hidden="true">&nbsp;</p>' : ""}${step < 3 ? `<a class="link" href="/e/${code}">Go to the runway</a>` : ""}</div>`;
 
 // Start here, once everything above is ready.
 try {

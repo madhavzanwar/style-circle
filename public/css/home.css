@@ -8,11 +8,15 @@
 .how { border-top: 1px solid var(--rule-soft); padding: 72px 56px; }
 .how ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; max-width: 1240px; margin: 0 auto; }
 .how h3 { font-size: 20px; font-weight: 400; letter-spacing: -.01em; } .how p { margin-top: 12px; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 38ch; }
-.foot { border-top: 1px solid var(--rule-soft); padding: 26px 56px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--muted); } .foot a { text-decoration: underline; text-underline-offset: 3px; }
+.foot { border-top: 1px solid var(--rule-soft); padding: 26px 56px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--muted); } .foot a { padding: 14px 0; margin: -14px 0; text-decoration: underline; text-underline-offset: 3px; }
 .prose h2 { font-size: 18px; font-weight: 500; margin-top: 34px; } .prose p:not(.lead) { margin-top: 10px; font-size: 15px; line-height: 1.7; color: #3b3835; max-width: 62ch; }
 
+.last { margin-top: 14px; align-self: flex-start; font-size: 14px; }
+.easy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 760px; margin: 56px auto 0; padding: 28px 20px 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.55; } .easy b { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 400; } .easy-note { text-align: center; padding: 28px 20px 64px; }
+.agree.tips { margin: 0 0 0 36px; font-size: 13px; } .agree + .link { margin-left: 36px; justify-self: start; }
+
 /* row of friends: join and group view */
-.lineup { display: flex; align-items: flex-end; justify-content: safe center; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 40px 6px; scrollbar-width: thin; }
+.lineup { display: flex; align-items: flex-end; justify-content: safe center; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 40px 56px; scrollbar-width: thin; }
 .person { position: relative; flex: 1 0 150px; max-width: 235px; scroll-snap-align: center; text-align: center; display: grid; gap: 4px; }
 .person .fig { position: relative; display: block; height: min(52vh, 460px); margin-bottom: 40px; }
 .person .fig img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: transform .9s var(--ease); transform-origin: 50% 100%; }
@@ -23,7 +27,7 @@ a.person:hover img { transform: scale(1.03); }
 .person b { font-size: 15px; font-weight: 500; } .person small { font-size: 12px; line-height: 1.5; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .person .tone { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 12px; min-height: 18px; } .person .tone i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); }
 .group-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: 48px 56px 28px; }
-.tip { margin: 34px 56px 64px; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.6; }
+.tip { margin: 0 56px 32px; padding: 14px 18px; background: var(--tint); font-size: 14px; line-height: 1.6; }
 .invite { text-align: center; padding: 60px 20px 24px; display: grid; justify-items: center; gap: 14px; } .invite .actions { margin-top: 14px; justify-content: center; } .invite .lead { margin: 0; }
 .join .person .fig { height: min(40vh, 340px); }
 
@@ -45,8 +49,13 @@ a.person:hover img { transform: scale(1.03); }
 @media (max-width: 899px) { .add-grid { grid-template-columns: 1fr; } }
 @media (max-width: 749px) {
   .hero { display: flex; flex-direction: column; height: auto; } .hero-copy { padding: 36px 20px 8px; } .hero .title { font-size: 38px; } .hero-stage { height: 440px; } .hero .btn { flex: 1 1 100%; } .have .btn { flex: none; } .have { font-size: 16px; margin-top: 32px; }
-  .how { padding: 48px 20px; } .how ol { grid-template-columns: 1fr; gap: 32px; } .how p { font-size: 16px; } .foot { padding: 24px 20px; font-size: 13px; } .foot a { padding: 8px 0; }
-  .group-head { padding: 32px 20px 20px; } .tip { margin: 28px 20px 48px; font-size: 16px; } .lineup { padding-inline: 20px; } .person { flex-basis: 44%; } .person .fig, .join .person .fig { height: auto; aspect-ratio: 9 / 16; } .tips { font-size: 14px; } .invite { padding-top: 40px; }
+  .how { padding: 48px 20px; } .how ol { grid-template-columns: 1fr; gap: 32px; } .how p { font-size: 16px; } .foot { padding: 24px 20px; font-size: 13px; } .foot a { margin: 0; }
+  .group-head { padding: 28px 20px 18px; } .tip { margin: 0 20px 24px; font-size: 15px; } .easy { grid-template-columns: 1fr; gap: 14px; margin: 32px 20px 0; padding-inline: 0; font-size: 16px; } .easy li { display: flex; gap: 14px; } .easy b { margin: 0; width: 14px; font-size: 16px; }
+  .group-head .btn { padding: 0 14px; font-size: 13px; }
+  /* everyone fits on one phone screen: three across, two when there are only two or four */
+  .lineup { flex-wrap: wrap; align-items: flex-start; gap: 24px 8px; padding: 0 20px 48px; overflow: visible; } .person { flex: 0 0 calc((100% - 16px) / 3); }
+  .person:first-child:nth-last-child(-n+2), .person:first-child:nth-last-child(2) ~ .person, .person:first-child:nth-last-child(4), .person:first-child:nth-last-child(4) ~ .person { flex-basis: calc((100% - 8px) / 2); }
+  .person .fig .pill { padding: 5px 7px; } .person small { white-space: normal; font-size: 13px; } .mine .person { flex: none; } .person .fig, .join .person .fig { height: auto; aspect-ratio: 9 / 16; } .tips, .agree.tips { font-size: 14px; } .invite { padding-top: 40px; }
   .extra { grid-template-columns: 56px 1fr 44px; } .extra .drop { width: 56px; grid-row: span 2; } .extra select { grid-column: 2; grid-row: 2; } .extra .close { grid-column: 3; grid-row: 1; }
   .mine { grid-template-columns: 1fr; gap: 24px; } .mine .person .fig { height: 320px; aspect-ratio: auto; } .mine .actions .btn { flex: 1 1 100%; } .linkbox { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; } .linkbox img { width: 104px; height: 104px; }
 }

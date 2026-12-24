@@ -1,6 +1,7 @@
-import { $, header, loadEvent } from "./common.js";
+import { $, header, keys, loadEvent } from "./common.js";
 import "./runway.js";
 header("home");
+if (keys.last() !== "demo") $(".hero .actions").insertAdjacentHTML("afterend", `<a class="link last" href="/e/${keys.last()}">Go back to my last event</a>`);
 loadEvent("demo").then((d) => $("runway-section").show(d)).catch(() => { /* the page still works without the sample */ });
 $(".have").onsubmit = (e) => {
   e.preventDefault();

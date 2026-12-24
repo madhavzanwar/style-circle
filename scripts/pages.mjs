@@ -2,7 +2,7 @@
 // Run after changing a page here:  npm run pages
 import { writeFile } from "node:fs/promises";
 
-const page = (file, { title, desc, css = [], js, main, preload = "", index = true }) => writeFile(`public/${file}.html`, `<!doctype html>
+const page = (file, { title, desc, css = [], js, main, preload = "", share = "", index = true }) => writeFile(`public/${file}.html`, `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -10,6 +10,14 @@ const page = (file, { title, desc, css = [], js, main, preload = "", index = tru
 <meta name="theme-color" content="#ffffff">
 <title>${title}</title>
 <meta name="description" content="${desc}">${index ? "" : '\n<meta name="robots" content="noindex">'}
+<meta property="og:site_name" content="StyleCircle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${share || title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="https://stylecircle-runway.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/bodoni-moda-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>${preload}
@@ -24,6 +32,7 @@ const page = (file, { title, desc, css = [], js, main, preload = "", index = tru
 </html>
 `);
 
+const wait = '<div class="state wait" role="status"><p>Loading…</p></div>';
 const what = "See every friend&#39;s look, tap a pin to see each piece, and vote.";
 await Promise.all([
   page("index", { title: "StyleCircle — See the whole group before the day", desc: "One event, one link, everyone&#39;s look on one runway.", css: ["runway", "home"], js: "home", preload: '\n<link rel="preload" href="/samples/asha.webp" as="image" crossorigin>', main: `
@@ -34,7 +43,7 @@ await Promise.all([
 <div class="actions"><a class="btn" href="/create">Create event</a><a class="btn quiet" href="/e/demo">See a sample runway</a></div>
 <form class="have" novalidate>
 <label for="link">Have a link or code?</label>
-<div><input class="input" id="link" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-err"><button class="btn quiet">Open</button></div>
+<div><input class="input" id="link" placeholder="Paste it here" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="link-err"><button class="btn quiet">Open</button></div>
 <p class="err" id="link-err" role="alert" hidden></p>
 </form>
 </div>
@@ -50,11 +59,11 @@ await Promise.all([
 </section>
 <footer class="foot"><p>Built for HackTheFashion Global&#39;26. Try-on by Clothsy AI. Sample photos from Pexels.</p><a href="/privacy">How we use your photo</a></footer>` }),
   page("create", { title: "Create event — StyleCircle", desc: "Make an event and get a link for your friends.", css: ["home"], js: "create", main: '<div class="page narrow" id="root"></div>' }),
-  page("join", { title: "Join — StyleCircle", desc: "Add your look to the runway.", css: ["home"], js: "join", main: '<div id="root"></div>', index: false }),
-  page("add", { title: "Add my look — StyleCircle", desc: "Add your photo and your outfit.", css: ["home"], js: "add", main: '<div class="page" id="root"></div>', index: false }),
+  page("join", { title: "Join — StyleCircle", share: "You&#39;re invited. Add your look.", desc: "See the whole group together before the day. No account needed.", css: ["home"], js: "join", main: `<div id="root">${wait}</div>`, index: false }),
+  page("add", { title: "Add my look — StyleCircle", desc: "Add your photo and your outfit.", css: ["home"], js: "add", main: `<div class="page" id="root">${wait}</div>`, index: false }),
   page("runway", { title: "StyleCircle — Runway", desc: what, css: ["runway"], js: "runway-page", main: "", index: false }),
-  page("group", { title: "Group view — StyleCircle", desc: "Everyone side by side.", css: ["home"], js: "group", main: '<div id="root"></div>', index: false }),
-  page("me", { title: "My look — StyleCircle", desc: "See, change or delete your look.", css: ["home"], js: "me", main: '<div class="page" id="root"></div>', index: false }),
+  page("group", { title: "Group view — StyleCircle", desc: "Everyone side by side.", css: ["home"], js: "group", main: `<div id="root">${wait}</div>`, index: false }),
+  page("me", { title: "My look — StyleCircle", desc: "See, change or delete your look.", css: ["home"], js: "me", main: `<div class="page" id="root">${wait}</div>`, index: false }),
   page("404", { title: "Page not found — StyleCircle", desc: "This page does not exist.", js: "simple", main: '<div class="state"><h1>This page isn&#39;t here.</h1><p>The link may be old or typed wrong.</p><a class="btn" href="/">Go home</a></div>', index: false }),
   page("privacy", { title: "How we use your photo — StyleCircle", desc: "What happens to your photo, in plain words.", css: ["home"], js: "simple", main: `<div class="page narrow prose">
 <h1 class="title">How we use your photo</h1>
