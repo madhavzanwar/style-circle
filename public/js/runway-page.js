@@ -29,9 +29,11 @@ async function poll() {
   }
   setTimeout(poll, data.making ? 4000 : 12_000);
 }
+/** Right after your look is made. */
+function welcome() { try { const id = sessionStorage.getItem("sc:new"); if (!id) return; sessionStorage.removeItem("sc:new"); if (data.looks.some((l) => l.id === id)) toast(data.looks.length > 1 ? "Your look is on the runway. Now vote for a favourite." : "Your look is on the runway. Now share the link."); } catch { /* private mode */ } }
 /** If you closed the page before your outline was made, make it now. The next refresh shows it. */
 async function finishMine() { for (const k of keys.looks(code)) { const l = data.looks.find((x) => x.id === k.id); if (l) await makeCutout(l, k.token); } }
 try {
-  data = await loadEvent(code); keys.setLast(code); draw(wanted()); finishMine(); setTimeout(poll, data.making ? 4000 : 12_000);
+  data = await loadEvent(code); keys.setLast(code); draw(wanted()); finishMine(); welcome(); setTimeout(poll, data.making ? 4000 : 12_000);
   addEventListener("hashchange", () => { const i = section?.looks.findIndex((l) => l.id === wanted()); if (i >= 0) section.go(i); });
 } catch (e) { main.innerHTML = errorBlock(e); }

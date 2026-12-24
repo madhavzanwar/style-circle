@@ -133,7 +133,7 @@ Light theme only (`color-scheme: light`). Colour is never the only signal.
 | Autoplay | 5s per look; bar fills on the current tick | 5s |
 | Open popup | Figure grows from the runway into the popup | .95s |
 | Pins in popup | Pop in one by one, then a soft double ripple | .9s, 110ms apart |
-| Like a piece | Plus turns into check, small burst | .55s |
+| Like a piece | Heart fills in, small burst | .55s |
 
 **Reduced motion:** no autoplay, springs, sweep, ripples or growing popup. Everything jumps to its final state.
 
@@ -281,7 +281,7 @@ All use the same header, white page, thin lines and 46px title.
 
 **Home.** Left: title "See the whole group before the day.", one sentence, "Create event", and a "Have a link?" field. Right: live demo runway with sample photos. Below: three plain steps (Create, Add, Compare).
 
-**Create event.** Event name, occasion (Wedding, College fest, Farewell, Other), date, your name. After saving: the link, "Copy link", "Share" (phone share menu), a QR code, then "Add my look".
+**Create event.** Event name, occasion (Party, College fest, Wedding, Farewell, Trip, Other), date, your name. After saving: the link, "Copy link", "Share" (phone share menu), a QR code, then "Add my look".
 
 **Join.** "Asha invited you to Riya's Wedding", the date, small figures of who is in. "Add my look" and "Just look around".
 
@@ -292,7 +292,7 @@ All use the same header, white page, thin lines and 46px title.
 - Your name, outfit title (max 120 letters, sent to Clothsy as the title), and up to 2 extra pieces such as shoes or jewellery (picture and name only).
 - Extra pieces are tagged "Not in the AI picture", because the API takes one garment picture per try-on.
 
-Consent text beside the box:
+Consent text beside the box (shown as one tick line plus three points):
 
 > I am 18 or older, this is my own photo, and I have the right to use both pictures. I agree that StyleCircle sends them to Clothsy AI to make my try-on picture. StyleCircle keeps my photo and the result in private storage and shows the result to people with this event link. I can delete them from StyleCircle at any time. Clothsy's copy of the pictures I upload is deleted automatically within 35 days.
 
@@ -300,7 +300,7 @@ The box is ticked **before** anything is uploaded. A small "How we use your phot
 
 **Making your look.** The person's photo in a 9:16 frame with a slow light sweep. Steps: "Photo received", "Trying on your outfit", "Getting runway ready". No fake percentage. After 45s: "Still working. You can leave this page; your look will appear on the runway."
 
-**Group view.** Everyone side by side, feet on one line, equal height, with names and votes. Up to 6 across on desktop; phones swipe sideways. Colour hint if time allows: "Asha and Meera are both wearing red." It is a friendly note, never a score.
+**Group view.** Everyone side by side, feet on one line, equal height, with names and votes. Up to 6 across on desktop; phones show three across, so the whole group is on one screen. Colour hint above the row: "Asha and Meera are both wearing red." It is a friendly note, never a score.
 
 **My look.** Your picture (with AI label), cut-out or card choice, "Try another outfit" with tries left, and "Delete my photo and results".
 
